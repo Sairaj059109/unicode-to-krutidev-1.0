@@ -75,6 +75,13 @@
       overflow: hidden;
     }
 
+    .brand-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
     .brand-title {
       font-size: 1.35rem;
       font-weight: 700;
@@ -327,34 +334,7 @@
     <div class="navbar-inner">
       <a class="brand" href="#">
         <div class="brand-logo" aria-hidden="true">
-          <!-- Custom Tom Cat Logo SVG -->
-          <svg viewBox="0 0 64 64" width="42" height="42" xmlns="http://www.w3.org/2000/svg">
-            <!-- Ears -->
-            <polygon points="12,26 16,8 28,20" fill="#64748b" stroke="#334155" stroke-width="2" stroke-linejoin="round"/>
-            <polygon points="52,26 48,8 36,20" fill="#64748b" stroke="#334155" stroke-width="2" stroke-linejoin="round"/>
-            <polygon points="15,23 17,12 25,20" fill="#fda4af"/>
-            <polygon points="49,23 47,12 39,20" fill="#fda4af"/>
-            <!-- Head -->
-            <ellipse cx="32" cy="35" rx="21" ry="18" fill="#64748b" stroke="#334155" stroke-width="2"/>
-            <!-- Muzzle patch -->
-            <ellipse cx="32" cy="41" rx="11" ry="8" fill="#e2e8f0"/>
-            <!-- Eyes -->
-            <ellipse cx="23" cy="31" rx="5.5" ry="6.5" fill="#ffffff" stroke="#334155" stroke-width="1.6"/>
-            <ellipse cx="41" cy="31" rx="5.5" ry="6.5" fill="#ffffff" stroke="#334155" stroke-width="1.6"/>
-            <circle cx="24" cy="31.5" r="2.8" fill="#0f172a"/>
-            <circle cx="40" cy="31.5" r="2.8" fill="#0f172a"/>
-            <circle cx="25" cy="30" r="1" fill="#ffffff"/>
-            <circle cx="41" cy="30" r="1" fill="#ffffff"/>
-            <!-- Nose -->
-            <polygon points="29,37 35,37 32,41" fill="#f43f5e"/>
-            <!-- Mouth -->
-            <path d="M27,43 Q32,47 37,43" fill="none" stroke="#334155" stroke-width="1.8" stroke-linecap="round"/>
-            <!-- Whiskers -->
-            <line x1="8" y1="36" x2="18" y2="38" stroke="#334155" stroke-width="1.6" stroke-linecap="round"/>
-            <line x1="8" y1="42" x2="18" y2="41" stroke="#334155" stroke-width="1.6" stroke-linecap="round"/>
-            <line x1="56" y1="36" x2="46" y2="38" stroke="#334155" stroke-width="1.6" stroke-linecap="round"/>
-            <line x1="56" y1="42" x2="46" y2="41" stroke="#334155" stroke-width="1.6" stroke-linecap="round"/>
-          </svg>
+          <img src="sticker_26.png" alt="Tom cat logo" />
         </div>
         <div>
           <h1 class="brand-title">Uni To Kruti</h1>
@@ -374,8 +354,8 @@
       <div class="presets">
         <span class="presets-label">Try sample:</span>
         <button type="button" class="preset-btn" data-sample="भारत एक महान देश है।">भारत एक महान...</button>
-        <button type="button" class="preset-btn" data-sample="ज्ञान, विज्ञान और कर्म ही सफलता की कुंजी है।">ज्ञान और कर्म...</button>
-        <button type="button" class="preset-btn" data-sample="क्षत्रिय, त्रिशूल, श्रीमान और धर्म का मार्ग">संयुक्ताक्षर व रेफ</button>
+        <button type="button" class="preset-btn" data-sample="ज्ञान, विज्ञान और कर्म ही सफलता की कुंजी है।">ज्ञान और[...]
+        <button type="button" class="preset-btn" data-sample="क्षत्रिय, त्रिशूल, श्रीमान और धर्म का मार्ग">संयुक्त[...]
       </div>
     </section>
 
@@ -619,7 +599,7 @@
 
       const tokens = Object.keys(combinedMap).sort((a, b) => b.length - a.length);
       const pattern = new RegExp(
-        tokens.map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|"),
+        tokens.map((t) => t.replace(/[.*+?^${}()|[\]\]/g, "\\$&")).join("|"),
         "g"
       );
 
